@@ -40,11 +40,13 @@ protocol.registerSchemesAsPrivileged([
 
 function createMainWindow(): void {
   mainWindow = new BrowserWindow({
+    title: 'Folio 素刊',
     width: 1460,
     height: 920,
     minWidth: 1120,
     minHeight: 700,
     backgroundColor: '#F7F6F3',
+    autoHideMenuBar: process.platform !== 'darwin',
     titleBarStyle: process.platform === 'darwin' ? 'hiddenInset' : 'default',
     trafficLightPosition: { x: 16, y: 15 },
     webPreferences: {

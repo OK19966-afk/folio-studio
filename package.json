@@ -1,8 +1,9 @@
 {
   "name": "folio-studio",
   "productName": "Folio 素刊",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Folio 素刊 — 现代杂志风个人数字出版与排版桌面工作室",
+  "author": "OK19966-afk",
   "private": true,
   "main": "dist-electron/main.cjs",
   "scripts": {
@@ -11,7 +12,81 @@
     "build:web": "tsc --noEmit && vite build",
     "build": "npm run build:electron && npm run build:web",
     "dev": "npm run build:electron && concurrently -k \"vite --port 5173 --strictPort\" \"wait-on http://localhost:5173 && ELECTRON_DEV_URL=http://localhost:5173 electron .\"",
-    "start": "npm run build && electron ."
+    "start": "npm run build && electron .",
+    "dist:mac:local": "npm run build && electron-builder --mac dmg --x64 --publish never",
+    "dist:mac": "npm run build && electron-builder --mac --publish never",
+    "dist:win": "npm run build && electron-builder --win --publish never"
+  },
+  "build": {
+    "appId": "com.folio.studio",
+    "productName": "Folio 素刊",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json",
+      "!node_modules/**/*"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.icns",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "artifactName": "Folio-Studio-${version}-mac-${arch}.${ext}",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ]
+    },
+    "dmg": {
+      "title": "Folio 素刊"
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Folio 素刊",
+      "unicode": true,
+      "artifactName": "Folio-Studio-${version}-win-${arch}-Setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "Folio-Studio-${version}-win-${arch}-Portable.${ext}"
+    }
   },
   "dependencies": {
     "lucide-react": "^0.469.0",
@@ -25,6 +100,7 @@
     "@vitejs/plugin-react": "^4.3.4",
     "concurrently": "^9.1.2",
     "electron": "^33.3.1",
+    "electron-builder": "^26.18.0",
     "esbuild": "^0.24.2",
     "typescript": "^5.7.2",
     "vite": "^6.0.6",
